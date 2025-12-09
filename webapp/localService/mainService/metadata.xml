@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZKAG_HCM_MY_PBH_SRV" xml:lang="de" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ConcurrentEmployment" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personalnr" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AssignmentText" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Pbh" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="PersonnelAssignment"/>
+                    <PropertyRef Name="Sequencenumber"/>
+                </Key>
+                <Property Name="PersonnelAssignment" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="PERSONNELASSIGNMENT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sequencenumber" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="SEQUENCENUMBER" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Austj" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="AUSTJ" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Timeline" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="TIMELINE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="PDFPbh" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="PersonnelAssignment"/>
+                    <PropertyRef Name="Sequencenumber"/>
+                </Key>
+                <Property Name="Title" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Titel" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PersonnelAssignment" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Beschäftigungsvertrag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ContentType" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Inhaltstyp" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sequencenumber" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Laufende Nummer" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Mail" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="Sequencenumber"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="PERNR" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Period" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="PERIOD" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sequencenumber" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Zahl" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="STATUS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Alreadysent" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="ALREADYSENT" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityContainer Name="ZKAG_HCM_MY_PBH_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ConcurrentEmploymentSet" EntityType="ZKAG_HCM_MY_PBH_SRV.ConcurrentEmployment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="PbhSet" EntityType="ZKAG_HCM_MY_PBH_SRV.Pbh" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="PDFPbhSet" EntityType="ZKAG_HCM_MY_PBH_SRV.PDFPbh" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="MailSet" EntityType="ZKAG_HCM_MY_PBH_SRV.Mail" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="https://su01fes001.static.kages.at:44310/sap/opu/odata/sap/ZKAG_HCM_MY_PBH_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://su01fes001.static.kages.at:44310/sap/opu/odata/sap/ZKAG_HCM_MY_PBH_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
